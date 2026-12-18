@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NXGWN79C');</script>
+<!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ABC PUZZZLE｜IQパズルテスト</title>
@@ -136,6 +143,10 @@
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXGWN79C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header>
   <div class="wrap">
@@ -234,7 +245,7 @@
   </div>
 </div>
 
-<footer>© ABC PUZZZLE ・ オリジナル問題によるIQパズルテスト</footer>
+<footer>© ABC PUZZZLE ・ オリジナル問題によるIQパズルテスト<br><small>このサイトでは、アクセス状況の把握のためにGoogleアナリティクス（Cookieを使用）を利用しています。収集されるデータは匿名で、個人を特定するものではありません。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのポリシー</a>をご覧ください。</small></footer>
 
 <script>
 /* ========== 図形の描画 ========== */
@@ -351,6 +362,11 @@ const $ = id => document.getElementById(id);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 const KEYS = "ABCDEF";
 
+/* ========== 計測（GTM / GA4） ========== */
+window.dataLayer = window.dataLayer || [];
+const track = (event, params = {}) => { try { window.dataLayer.push({ event, ...params }); } catch (e) {} };
+let attempt = 0, inProgress = false, shownAt = [], firstAnswered = [];
+
 function show(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
   $("hud").classList.toggle("on", id === "s-quiz");
@@ -363,6 +379,9 @@ function start() {
   cur = 0; remain = LIMIT;
   clearInterval(tick);
   tick = setInterval(() => { remain--; drawTimer(); if (remain <= 0) finish(); }, 1000);
+  attempt++; inProgress = true;
+  shownAt = QUESTIONS.map(() => null); firstAnswered = QUESTIONS.map(() => false);
+  track("iq_test_start", { attempt });
   drawTimer(); show("s-quiz"); render();
 }
 
@@ -381,6 +400,7 @@ function questionHTML(q) {
 
 function render() {
   const q = QUESTIONS[cur];
+  if (shownAt[cur] == null) shownAt[cur] = Date.now();
   $("qcat").textContent = q.cat;
   $("qno").textContent = `Q${cur+1}`;
   $("counter").textContent = `${cur+1} / ${QUESTIONS.length}`;
@@ -393,13 +413,26 @@ function render() {
     return `<button class="opt${sel}" data-i="${oi}"><span class="key mono">${KEYS[k]}</span>${q.matrix ? cellSVG(o) : `<span>${o}</span>`}</button>`;
   }).join("");
   opts.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-    answers[cur] = +b.dataset.i; render();
+    answers[cur] = +b.dataset.i;
+    trackAnswer(cur);
+    render();
   });
   $("prev").disabled = cur === 0;
   $("next").textContent = cur === QUESTIONS.length - 1 ? "採点する" : "次へ →";
   $("dots").innerHTML = QUESTIONS.map((_, i) =>
     `<button class="mono${answers[i] !== null ? " done" : ""}${i === cur ? " cur" : ""}" data-i="${i}">${i+1}</button>`).join("");
   $("dots").querySelectorAll("button").forEach(b => b.onclick = () => { cur = +b.dataset.i; render(); });
+}
+
+function trackAnswer(i) {
+  if (firstAnswered[i]) return;
+  firstAnswered[i] = true;
+  track("iq_answer", {
+    question_no: i + 1,
+    question_category: QUESTIONS[i].cat,
+    is_correct: answers[i] === 0 ? "yes" : "no",
+    answer_time_sec: shownAt[i] ? Math.round((Date.now() - shownAt[i]) / 1000) : null
+  });
 }
 
 function askFinish() {
@@ -430,6 +463,15 @@ function finish() {
   const iq = Math.round(Math.min(145, Math.max(70, 100 + 75 * (ratio - 0.5))));
   const [label, pct] = band(iq);
   const used = LIMIT - Math.max(0, remain);
+  inProgress = false;
+  track("iq_test_complete", {
+    correct_count: correct,
+    unanswered_count: answers.filter(a => a === null).length,
+    estimated_score: iq,
+    duration_sec: used,
+    finish_reason: remain <= 0 ? "timeout" : "submit",
+    attempt
+  });
   $("iq").textContent = iq;
   $("rank").textContent = label;
   $("sub").textContent = `正解 ${correct} / ${QUESTIONS.length} 問 ・ ${pct}の目安 ・ 所要 ${Math.floor(used/60)}分${used%60}秒`;
@@ -445,6 +487,7 @@ function finish() {
   show("s-result");
   requestAnimationFrame(() => setTimeout(() => document.querySelectorAll(".track i").forEach(el => el.style.width = el.dataset.w + "%"), 60));
   $("share").onclick = () => {
+    track("iq_share", { share_platform: "x", estimated_score: iq });
     const text = `IQパズルテストの推定スコアは ${iq}（${label}）でした。数列・図形・論理の20問に挑戦！`;
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(location.href.split("#")[0])}&hashtags=IQテスト`, "_blank", "noopener");
   };
@@ -459,9 +502,19 @@ $("m-ok").onclick = finish;
 document.addEventListener("keydown", e => {
   if (!$("s-quiz").classList.contains("on") || $("modal").classList.contains("on")) return;
   const k = KEYS.indexOf(e.key.toUpperCase());
-  if (k >= 0 && k < order[cur].length) { answers[cur] = order[cur][k]; render(); }
+  if (k >= 0 && k < order[cur].length) { answers[cur] = order[cur][k]; trackAnswer(cur); render(); }
   if (e.key === "ArrowRight") $("next").click();
   if (e.key === "ArrowLeft" && cur > 0) $("prev").click();
+});
+window.addEventListener("pagehide", () => {
+  if (!inProgress) return;
+  inProgress = false;
+  track("iq_test_abandon", {
+    last_question_no: cur + 1,
+    answered_count: answers.filter(a => a !== null).length,
+    elapsed_sec: LIMIT - Math.max(0, remain),
+    attempt
+  });
 });
 </script>
 </body>
