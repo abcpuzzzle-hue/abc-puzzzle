@@ -1,0 +1,108 @@
+/* ABC PUZZZLE 解説ページ・情報ページ共通のスタイル（テスト本体は index.html 内） */
+:root{
+  --bg:#0b0d12; --panel:#12161e; --panel2:#181d27; --line:#252c39;
+  --text:#e8edf3; --muted:#8a94a6; --accent:#3fdcb8; --accent-dim:rgba(63,220,184,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.8}
+body{min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent)}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
+
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.08em;font-size:15px;color:inherit;text-decoration:none}
+.brand svg{width:28px;height:28px}
+.hnav{display:flex;gap:16px;font-size:13px}
+.hnav a{color:var(--muted);text-decoration:none}
+.hnav a:hover,.hnav a[aria-current]{color:var(--accent)}
+
+main{flex:1;padding:36px 0 60px}
+h1{font-size:clamp(22px,5vw,30px);font-weight:900;line-height:1.4;margin-bottom:16px}
+h2{font-size:18px;margin:32px 0 10px}
+p{margin-top:10px}
+ul{margin:10px 0 0 1.3em}
+li{margin-top:4px}
+.lead{color:#c7cfdb}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 14px}
+.crumb a{color:var(--muted)}
+.updated{margin-top:36px;font-size:13px;color:var(--muted)}
+.doc{color:#d4dae3}
+.doc h1,.doc h2{color:var(--text)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#06110e;font-weight:700;border-radius:999px;padding:12px 30px;font-size:15px;text-decoration:none;border:none;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 問題の表示（テスト本体と同じ見た目） */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--accent-dim);color:var(--accent);font-weight:700}
+.qno{color:var(--muted);font-size:13px}
+.lv{color:var(--muted);font-size:12px;letter-spacing:.05em}
+.prompt{font-size:17px;font-weight:500;white-space:pre-line}
+.series{font-size:clamp(22px,5vw,30px);font-weight:700;letter-spacing:.04em;margin:14px 0 4px}
+.series em{font-style:normal;color:var(--accent)}
+.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:22px auto 6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.cell{aspect-ratio:1;background:var(--bg);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.cell svg{width:100%;height:100%}
+.cell.q{border:1.5px dashed var(--accent);color:var(--accent);font-size:34px;font-weight:700}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+.options.fig{grid-template-columns:repeat(3,1fr)}
+.opt{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-size:16px;display:flex;align-items:center;gap:12px}
+.opt .key{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.options.fig .opt{flex-direction:column;padding:10px;gap:6px}
+.options.fig .opt svg{width:100%;max-width:110px;aspect-ratio:1}
+
+.answer{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.answer summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.answer .body{margin-top:12px;border-top:1px solid var(--line);padding-top:4px;color:#d4dae3}
+.answer h2{font-size:16px;margin:18px 0 4px;color:var(--text)}
+.answer .ans b{color:var(--accent);font-size:18px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+.cta{margin-top:36px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.cta p{margin:0 0 14px;color:#c7cfdb;font-size:14px}
+
+/* 解説一覧 */
+.catsec p{color:#c7cfdb;font-size:14px}
+.qlist{list-style:none;margin:14px 0 0;display:grid;gap:8px}
+.qlist li{margin:0}
+.qlist a{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--text);text-decoration:none}
+.qlist a:hover{border-color:var(--accent)}
+.qlist .t{flex:1}
+
+/* 情報ページ */
+table.info{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.info th,table.info td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.info th{width:9em;color:var(--muted);font-weight:500}
+
+
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center;padding:20px}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:10px;font-size:13px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--accent)}
+
+@media (max-width:520px){
+  .options{grid-template-columns:1fr}
+  .options.fig{grid-template-columns:repeat(3,1fr)}
+  .hnav{gap:12px;font-size:12px}
+}
+
+/* お問い合わせフォーム */
+.cform{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:16px}
+.cform label{display:grid;gap:6px;font-size:14px;color:var(--text);font-weight:500}
+.cform input,.cform select,.cform textarea{font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.cform textarea{resize:vertical;min-height:140px;line-height:1.7}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--accent)}
+.opt-l,.req-l{margin-left:8px;font-size:11px;font-weight:400;color:var(--muted)}
+.req-l{color:var(--accent)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fnote{font-size:12px;color:var(--muted);margin:0}
+.fnote a{color:var(--muted)}
+.cform .center{text-align:center}
+.cform .btn:disabled{opacity:.4;cursor:default}
+.cstatus{margin:0;text-align:center;font-size:14px;min-height:1.5em}
+.cstatus.ok{color:var(--accent)}
+.cstatus.ng{color:#ff6b81}
