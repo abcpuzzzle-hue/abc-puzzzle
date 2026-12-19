@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NXGWN79C');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ｜ABC PUZZZLE</title>
+<meta name="description" content="ABC PUZZZLEへのお問い合わせ。問題の誤り、ご意見、ご感想などはフォームからお送りください。">
+<meta property="og:title" content="お問い合わせ｜ABC PUZZZLE">
+<meta property="og:description" content="ABC PUZZZLEへのお問い合わせ。問題の誤り、ご意見、ご感想などはフォームからお送りください。">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0d12'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' font-family='Arial' font-weight='700' fill='%233fdcb8'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXGWN79C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#12161e"/><path d="M34 40V32l8-8h16l8 8v12L50 56v10" fill="none" stroke="#3fdcb8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="72" width="12" height="12" rx="2" fill="#3fdcb8"/></svg>
+      ABC PUZZZLE
+    </a>
+    <nav class="hnav"><a href="../">テスト</a><a href="../explain/">問題の解説</a><a href="../about/">このサイトについて</a></nav>
+  </div>
+</header>
+<main><div class="wrap">
+<article class="doc">
+<h1>お問い合わせ</h1>
+<p>問題や解説の誤りのご指摘、ご意見・ご感想などは、下のフォームからお送りください。</p>
+<form class="cform" id="cform" novalidate>
+  <label>お名前・ニックネーム<span class="opt-l">任意</span>
+    <input type="text" name="name" maxlength="50" autocomplete="nickname"></label>
+  <label>返信先メールアドレス<span class="opt-l">任意・返信が必要な場合のみ</span>
+    <input type="email" name="email" maxlength="254" autocomplete="email" inputmode="email"></label>
+  <label>問題番号<span class="opt-l">任意</span>
+    <select name="qno"><option value="">選択しない</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option><option>Q5</option><option>Q6</option><option>Q7</option><option>Q8</option><option>Q9</option><option>Q10</option><option>Q11</option><option>Q12</option><option>Q13</option><option>Q14</option><option>Q15</option><option>Q16</option><option>Q17</option><option>Q18</option><option>Q19</option><option>Q20</option></select></label>
+  <label>内容<span class="req-l">必須</span>
+    <textarea name="message" rows="7" maxlength="3000" required></textarea></label>
+  <div class="hp" aria-hidden="true"><label>ウェブサイト<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <p class="fnote">送信内容の扱いは<a href="../privacy/">プライバシーポリシー</a>のとおりです。住所や電話番号など、返信に必要のない個人情報は書かないでください。</p>
+  <div class="center"><button class="btn" type="submit" id="csend">送信する</button></div>
+  <p class="cstatus" id="cstatus" role="status"></p>
+</form>
+<h2>お送りいただく前に</h2>
+<ul>
+  <li>問題についてのご連絡は、問題番号を選んでいただくと確認が早くなります。</li>
+  <li>内容によっては、お返事できない場合や、お時間をいただく場合があります。</li>
+</ul>
+</article>
+<script>
+(function () {
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyyA7d-EizCZMMQkrENGQzlTIXwjzehSe92wBCyK0YKQQCFPZ56sF0N2pvKbCJcXYsX/exec";
+  var f = document.getElementById("cform"), st = document.getElementById("cstatus"), btn = document.getElementById("csend");
+  var shownAt = Date.now();
+  function say(t, ok) { st.textContent = t; st.className = "cstatus " + (ok ? "ok" : "ng"); }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = { name: f.elements["name"].value, email: f.elements["email"].value.trim(), qno: f.elements["qno"].value, message: f.elements["message"].value.trim(), website: f.elements["website"].value, t: shownAt };
+    if (!d.message) { say("内容を入力してください。", false); f.elements["message"].focus(); return; }
+    if (d.email && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(d.email)) { say("メールアドレスの形式を確認してください。", false); f.elements["email"].focus(); return; }
+    if (!ENDPOINT) { say("現在フォームを準備中です。時間をおいてお試しください。", false); return; }
+    btn.disabled = true; say("送信しています…", true);
+    fetch(ENDPOINT, { method: "POST", body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) {
+          f.reset(); say("送信しました。ありがとうございます。", true);
+          window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "contact_submit", has_qno: d.qno ? "yes" : "no" });
+        } else {
+          say(j && j.reason === "busy" ? "ただいま混み合っています。時間をおいてお試しください。" : "送信できませんでした。入力内容を確認して、もう一度お試しください。", false);
+        }
+      })
+      .catch(function () { say("送信できませんでした。通信環境を確認して、もう一度お試しください。", false); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</div></main>
+<footer>
+  <nav class="fnav"><a href="../">テスト</a><a href="../explain/">問題の解説</a><a href="../about/">このサイトについて</a><a href="../privacy/">プライバシーポリシー</a><a href="../contact/">お問い合わせ</a></nav>
+  © ABC PUZZZLE ・ オリジナル問題によるIQパズルテスト<br><small>アクセス解析のためにGoogleアナリティクス（Cookieを使用）を利用しています。詳しくは<a href="../privacy/">プライバシーポリシー</a>をご覧ください。</small>
+</footer>
+</body>
+</html>
