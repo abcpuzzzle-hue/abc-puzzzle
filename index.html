@@ -133,6 +133,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .note{margin-top:40px;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 
   footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center;padding:20px}
+  .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:10px;font-size:13px}
+  footer a,.note a{color:var(--muted)}
+  footer a:hover,.note a:hover{color:var(--accent)}
 
   @media (max-width:520px){
     .facts{gap:8px}.fact b{font-size:22px}
@@ -150,10 +153,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header>
   <div class="wrap">
-    <div class="brand">
+    <a class="brand" href="./" style="color:inherit;text-decoration:none">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#12161e"/><path d="M34 40V32l8-8h16l8 8v12L50 56v10" fill="none" stroke="#3fdcb8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="72" width="12" height="12" rx="2" fill="#3fdcb8"/></svg>
       ABC PUZZZLE
-    </div>
+    </a>
     <div class="hud" id="hud">
       <span class="mono" id="counter">1 / 20</span>
       <span class="mono timer" id="timer">20:00</span>
@@ -216,7 +219,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- RESULT -->
     <section class="screen" id="s-result">
       <div class="score-card">
-        <small>あなたの推定スコア</small>
+        <small>あなたのスコア（目安）</small>
         <div class="iq mono" id="iq">100</div>
         <div class="rank" id="rank"></div>
         <div class="sub" id="sub"></div>
@@ -228,7 +231,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <h3 class="sec">解答と解説</h3>
       <div class="review" id="review"></div>
-      <p class="note">このテストは思考力を楽しく試すためのオリジナル問題で、医療・教育機関で使われる正式な知能検査ではありません。表示されるスコアは正答数と難易度から算出した目安です。</p>
+      <p class="note">このテストは思考力を楽しく試すためのオリジナル問題で、医療・教育機関で使われる正式な知能検査ではありません。表示されるスコアは、正答数と問題の難易度から機械的に換算した目安で、実際の受験者の分布にもとづく順位ではありません。<a href="explain/">全問題の解説</a>もあわせてどうぞ。</p>
     </section>
 
   </div>
@@ -245,114 +248,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
-<footer>© ABC PUZZZLE ・ オリジナル問題によるIQパズルテスト<br><small>このサイトでは、アクセス状況の把握のためにGoogleアナリティクス（Cookieを使用）を利用しています。収集されるデータは匿名で、個人を特定するものではありません。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのポリシー</a>をご覧ください。</small></footer>
+<footer>
+  <nav class="fnav"><a href="./">テスト</a><a href="explain/">問題の解説</a><a href="about/">このサイトについて</a><a href="privacy/">プライバシーポリシー</a><a href="contact/">お問い合わせ</a></nav>
+  © ABC PUZZZLE ・ オリジナル問題によるIQパズルテスト<br><small>アクセス解析のためにGoogleアナリティクス（Cookieを使用）を利用しています。詳しくは<a href="privacy/">プライバシーポリシー</a>をご覧ください。</small>
+</footer>
 
+<script src="assets/figures.js"></script>
+<script src="assets/questions.js"></script>
 <script>
-/* ========== 図形の描画 ========== */
-const C = "#3fdcb8";
-const FILL = { outline: "none", light: "rgba(63,220,184,.32)", solid: C };
-
-function shape(type, cx, cy, s, fill = "outline", rot = 0) {
-  const f = FILL[fill], st = `stroke="${C}" stroke-width="3" stroke-linejoin="round"`;
-  const h = s / 2;
-  switch (type) {
-    case "circle":   return `<circle cx="${cx}" cy="${cy}" r="${h}" fill="${f}" ${st}/>`;
-    case "square":   return `<rect x="${cx-h}" y="${cy-h}" width="${s}" height="${s}" fill="${f}" ${st}/>`;
-    case "triangle": return `<polygon points="${cx},${cy-h} ${cx+h},${cy+h*0.85} ${cx-h},${cy+h*0.85}" fill="${f}" ${st}/>`;
-    case "diamond":  return `<polygon points="${cx},${cy-h} ${cx+h},${cy} ${cx},${cy+h} ${cx-h},${cy}" fill="${f}" ${st}/>`;
-    case "arrow":
-      return `<g transform="rotate(${rot} ${cx} ${cy})" fill="none" stroke="${C}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="${cx}" y1="${cy+h}" x2="${cx}" y2="${cy-h}"/>
-        <polyline points="${cx-h*0.55},${cy-h*0.4} ${cx},${cy-h} ${cx+h*0.55},${cy-h*0.4}"/></g>`;
-  }
-}
-const SHAPE_POS = {
-  1: [[50,50]], 2: [[30,50],[70,50]], 3: [[20,50],[50,50],[80,50]],
-  4: [[32,32],[68,32],[32,68],[68,68]]
-};
-const DOT_POS = {
-  1:[[50,50]], 2:[[32,32],[68,68]], 3:[[28,28],[50,50],[72,72]],
-  4:[[32,32],[68,32],[32,68],[68,68]], 5:[[30,30],[70,30],[50,50],[30,70],[70,70]],
-  6:[[34,24],[66,24],[34,50],[66,50],[34,76],[66,76]],
-  7:[[34,22],[66,22],[18,50],[50,50],[82,50],[34,78],[66,78]]
-};
-const SEG = { t:[22,22,78,22], r:[78,22,78,78], b:[22,78,78,78], l:[22,22,22,78], d1:[22,22,78,78], d2:[78,22,22,78] };
-
-function cellSVG(d) {
-  let g = "";
-  if (d.lines) {
-    g += `<rect x="22" y="22" width="56" height="56" fill="none" stroke="#252c39" stroke-width="2" stroke-dasharray="3 4"/>`;
-    d.lines.forEach(k => { const [a,b,c,e] = SEG[k]; g += `<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" stroke="${C}" stroke-width="6" stroke-linecap="round"/>`; });
-  } else if (d.dots) {
-    DOT_POS[d.dots].forEach(([x,y]) => g += `<circle cx="${x}" cy="${y}" r="8" fill="${C}"/>`);
-  } else {
-    const n = d.n || 1, size = n === 1 ? 46 : n === 4 ? 26 : 22;
-    SHAPE_POS[n].forEach(([x,y]) => g += shape(d.shape, x, y, size, d.fill, d.rot));
-  }
-  return `<svg viewBox="0 0 100 100" aria-hidden="true">${g}</svg>`;
-}
-
-/* ========== 問題 ========== */
-const S = ["circle","square","triangle"];
-const F = ["outline","light","solid"];
-const grid = fn => { const a = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) a.push(fn(r, c)); return a.slice(0, 8); };
-
-// options[0] が正解。表示時にシャッフルする。
-const QUESTIONS = [
-  { cat:"数列", w:1, series:"2, 4, 8, 16, ?", options:["32","24","30","34"],
-    explain:"前の数を2倍していく数列です。16 × 2 = 32。" },
-  { cat:"図形", w:1, matrix:grid((r,c)=>({shape:S[r], n:c+1})),
-    options:[{shape:"triangle",n:3},{shape:"triangle",n:2},{shape:"square",n:3},{shape:"triangle",n:4},{shape:"circle",n:3},{shape:"triangle",n:3,fill:"solid"}],
-    explain:"行ごとに図形の種類が決まっていて、左から右へ数が1つずつ増えます。3行目は三角形なので、三角形が3つです。" },
-  { cat:"数列", w:1, series:"1, 1, 2, 3, 5, 8, ?", options:["13","11","12","16"],
-    explain:"直前の2つの数を足すと次の数になります（フィボナッチ数列）。5 + 8 = 13。" },
-  { cat:"図形", w:1, matrix:grid((r,c)=>({shape:S[c], fill:F[r]})),
-    options:[{shape:"triangle",fill:"solid"},{shape:"triangle",fill:"light"},{shape:"square",fill:"solid"},{shape:"circle",fill:"solid"},{shape:"triangle",fill:"outline"},{shape:"diamond",fill:"solid"}],
-    explain:"列ごとに図形の種類（丸・四角・三角）が、行ごとに塗り方（線だけ・薄い・塗りつぶし）が決まっています。3列目・3行目なので、塗りつぶした三角形です。" },
-  { cat:"数列", w:1, series:"2, 3, 5, 7, 11, 13, ?", options:["17","15","19","21"],
-    explain:"小さい順に並んだ素数（1とその数以外で割り切れない数）です。13の次の素数は17。15は3と5で割り切れます。" },
-  { cat:"数列", w:2, series:"3, 5, 9, 17, 33, ?", options:["65","49","57","66"],
-    explain:"差が 2, 4, 8, 16 と2倍ずつ増えています。次の差は32なので 33 + 32 = 65。「2倍して1を引く」と考えても同じ答えになります。" },
-  { cat:"図形", w:2, matrix:grid((r,c)=>({shape:"arrow", rot:90*r+45*c})),
-    options:[{shape:"arrow",rot:270},{shape:"arrow",rot:225},{shape:"arrow",rot:315},{shape:"arrow",rot:0},{shape:"arrow",rot:180},{shape:"arrow",rot:90}],
-    explain:"矢印は右へ1マス進むごとに時計回りに45°回り、1行下がると開始の向きが90°ずつ回ります。3行目は下向きから始まって左下、その次は左向きです。" },
-  { cat:"論理", w:2, prompt:"A は B より背が高い。\nC は A より背が高い。\nD は B より背が低い。\n\n4人のうち、いちばん背が低いのは誰？", options:["D","B","A","C"],
-    explain:"背の高い順に並べると C > A > B > D です。" },
-  { cat:"数列", w:2, series:"2, 6, 12, 20, 30, ?", options:["42","40","38","44"],
-    explain:"差が 4, 6, 8, 10 と2ずつ増えているので、次の差は12で 30 + 12 = 42。1×2, 2×3, 3×4…（連続する2つの数のかけ算）とも読めます。" },
-  { cat:"図形", w:2,
-    matrix:(() => { const sh=[["circle","square","triangle"],["square","triangle","circle"],["triangle","circle","square"]], fi=[["outline","light","solid"],["solid","outline","light"],["light","solid","outline"]]; return grid((r,c)=>({shape:sh[r][c], fill:fi[r][c]})); })(),
-    options:[{shape:"square",fill:"outline"},{shape:"square",fill:"solid"},{shape:"square",fill:"light"},{shape:"circle",fill:"outline"},{shape:"triangle",fill:"outline"},{shape:"diamond",fill:"outline"}],
-    explain:"どの行・どの列にも、3種類の図形と3種類の塗り方が1回ずつ登場します。3行目に足りないのは「四角形」と「線だけ」の組み合わせです。" },
-  { cat:"論理", w:2, prompt:"今日が水曜日だとすると、100日後は何曜日？", options:["金曜日","木曜日","土曜日","水曜日"],
-    explain:"100 = 7 × 14 + 2 なので、100日後は水曜日の2日後と同じ曜日、つまり金曜日です。" },
-  { cat:"数列", w:2, series:"4, 7, 13, 25, 49, ?", options:["97","96","73","98"],
-    explain:"差が 3, 6, 12, 24 と2倍ずつ増えています。次の差は48なので 49 + 48 = 97。「2倍して1を引く」と考えても同じです。" },
-  { cat:"図形", w:2, matrix:(() => { const n=[[1,2,3],[2,3,5],[3,1,4]]; return grid((r,c)=>({dots:n[r][c]})); })(),
-    options:[{dots:4},{dots:3},{dots:5},{dots:6},{dots:2},{dots:7}],
-    explain:"どの行も「左の点の数 + 真ん中の点の数 = 右の点の数」になっています。3 + 1 = 4。" },
-  { cat:"論理", w:2, prompt:"ある数を3倍して7を引いた値は、その数を2倍して5を足した値と等しい。\nその数はいくつ？", options:["12","2","10","14"],
-    explain:"その数を x とすると 3x − 7 = 2x + 5。これを解くと x = 12 です。" },
-  { cat:"数列", w:2, series:"1, 2, 6, 24, 120, ?", options:["720","600","240","840"],
-    explain:"×2, ×3, ×4, ×5 と、かける数が1ずつ増えています。120 × 6 = 720。" },
-  { cat:"論理", w:3, prompt:"次の2つの文がどちらも正しいとします。\n・すべての A は B である\n・ある B は C である\n\nこのとき、確実に言えることはどれ？",
-    options:["下の3つはどれも確実には言えない","ある A は C である","すべての A は C である","C である A は存在しない"],
-    explain:"C である B が、A に含まれる部分にあるかどうかは分かりません。A と C が重なる場合も重ならない場合もあり得るので、どれも確実には言えません。" },
-  { cat:"図形", w:3,
-    matrix:[{lines:["t","l"]},{lines:["t","r"]},{lines:["l","r"]},
-            {lines:["d1","b"]},{lines:["b","r"]},{lines:["d1","r"]},
-            {lines:["t","d2","l"]},{lines:["l","b","d2"]}],
-    options:[{lines:["t","b"]},{lines:["t","b","d2"]},{lines:["l","r"]},{lines:["t","b","l","d2"]},{lines:["t"]},{lines:["t","b","r"]}],
-    explain:"右の図は、左と真ん中の図を重ねて「両方にある線を消した」ものです。3行目では、左の縦線と斜めの線が両方にあるので消え、上の線と下の線だけが残ります。" },
-  { cat:"数列", w:3, series:"8, 5, 10, 7, 14, 11, ?", options:["22","8","17","28"],
-    explain:"「3を引く」と「2倍する」を交互にくり返しています。11の次は2倍する番なので 11 × 2 = 22。" },
-  { cat:"論理", w:3, prompt:"ある島には、いつも本当のことを言う「正直者」と、いつも嘘をつく「嘘つき」しかいません。\n\nA は「B は嘘つきだ」と言いました。\nB は「A と C は同じ種類だ」と言いました。\n\nC は正直者？ それとも嘘つき？",
-    options:["嘘つき","正直者","どちらとも決められない"],
-    explain:"A が正直者なら、B は嘘つきです。すると B の発言はうそなので、A と C は違う種類になり、C は嘘つきです。A が嘘つきなら、B は正直者です。すると A と C は同じ種類なので、C は嘘つきです。どちらの場合も C は嘘つきになります。" },
-  { cat:"論理", w:3, prompt:"見た目が同じコインが9枚あり、1枚だけ、ほかより軽い偽物が混じっています。\n天秤ばかりを使って偽物を確実に見つけるには、最少で何回量ればよい？",
-    options:["2回","3回","4回","1回"],
-    explain:"3枚ずつ3組に分け、2組を天秤にのせます。つり合えば残りの組に、傾けば軽い側の組に偽物があります（1回目）。その3枚から2枚を天秤にのせれば、同じ考え方で偽物が分かります（2回目）。" },
-];
 const TOTAL_W = QUESTIONS.reduce((s,q)=>s+q.w, 0);
 const LIMIT = 20 * 60;
 
@@ -442,12 +345,12 @@ function askFinish() {
 }
 
 function band(iq) {
-  if (iq >= 130) return ["非常に高い", "上位 約2%"];
-  if (iq >= 120) return ["高い", "上位 約9%"];
-  if (iq >= 110) return ["やや高い", "上位 約25%"];
-  if (iq >= 90)  return ["平均的", "全体の中央 約50%"];
-  if (iq >= 80)  return ["やや低め", "下位 約25%"];
-  return ["低め", "下位 約9%"];
+  // 実際の受験者分布にもとづく順位ではないため、割合（上位○%など）は表示しない
+  if (iq >= 130) return "とても高い";
+  if (iq >= 115) return "高い";
+  if (iq >= 100) return "やや高い";
+  if (iq >= 85)  return "標準的";
+  return "これから伸びる";
 }
 
 function finish() {
@@ -461,7 +364,7 @@ function finish() {
   });
   const ratio = pts / TOTAL_W;
   const iq = Math.round(Math.min(145, Math.max(70, 100 + 75 * (ratio - 0.5))));
-  const [label, pct] = band(iq);
+  const label = band(iq);
   const used = LIMIT - Math.max(0, remain);
   inProgress = false;
   track("iq_test_complete", {
@@ -474,7 +377,7 @@ function finish() {
   });
   $("iq").textContent = iq;
   $("rank").textContent = label;
-  $("sub").textContent = `正解 ${correct} / ${QUESTIONS.length} 問 ・ ${pct}の目安 ・ 所要 ${Math.floor(used/60)}分${used%60}秒`;
+  $("sub").textContent = `正解 ${correct} / ${QUESTIONS.length} 問 ・ 所要 ${Math.floor(used/60)}分${used%60}秒`;
   $("bars").innerHTML = ["数列","図形","論理"].map(c =>
     `<div class="bar"><span>${c}</span><span class="track"><i style="width:0" data-w="${cats[c].ok / cats[c].n * 100}"></i></span><span class="n mono">${cats[c].ok}/${cats[c].n}</span></div>`).join("");
   $("review").innerHTML = QUESTIONS.map((q, i) => {
@@ -488,7 +391,7 @@ function finish() {
   requestAnimationFrame(() => setTimeout(() => document.querySelectorAll(".track i").forEach(el => el.style.width = el.dataset.w + "%"), 60));
   $("share").onclick = () => {
     track("iq_share", { share_platform: "x", estimated_score: iq });
-    const text = `IQパズルテストの推定スコアは ${iq}（${label}）でした。数列・図形・論理の20問に挑戦！`;
+    const text = `IQパズルテストのスコア（目安）は ${iq}（${label}）でした。数列・図形・論理の20問に挑戦！`;
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(location.href.split("#")[0])}&hashtags=IQテスト`, "_blank", "noopener");
   };
 }
