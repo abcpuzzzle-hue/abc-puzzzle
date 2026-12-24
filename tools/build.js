@@ -7,6 +7,8 @@ const { cellSVG } = require(path.join(SITE, "assets/figures.js"));
 const { QUESTIONS } = require(path.join(SITE, "assets/questions.js"));
 
 const UPDATED = "2026年12月20日";
+const BASE_URL = "https://pazuuru.com/";      // 正規のURL（canonical・サイトマップ・SNS共有で使う）
+const LASTMOD = "2026-12-24";                 // サイトマップの更新日。中身を変えたら直す
 const CHANNEL_URL = "https://www.youtube.com/channel/UCmPdvICq0o0ZVACZN2dMMuw";
 // お問い合わせの受付先（Google Apps Script のウェブアプリURL）。デプロイ後に設定する
 const CONTACT_ENDPOINT = process.env.CONTACT_ENDPOINT || "https://script.google.com/macros/s/AKfycbyyA7d-EizCZMMQkrENGQzlTIXwjzehSe92wBCyK0YKQQCFPZ56sF0N2pvKbCJcXYsX/exec";
@@ -35,6 +37,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:title" content="${esc(title)}｜ABC PUZZZLE">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="ABC PUZZZLE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="${BASE_URL}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{URL}}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0d12'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' font-family='Arial' font-weight='700' fill='%233fdcb8'%3E%3F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,10 +77,13 @@ ${body}
 `;
 }
 
+const urls = [BASE_URL];
 function write(rel, html) {
   const f = path.join(SITE, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, html);
+  const url = BASE_URL + rel.replace(/index\.html$/, "");
+  urls.push(url);
+  fs.writeFileSync(f, html.split("{{URL}}").join(url));
 }
 
 /* ---------- 解説ページ ---------- */
@@ -290,5 +303,17 @@ write("contact/index.html", page({
 })();
 </script>`
 }));
+
+/* ---------- サイトマップと robots.txt ---------- */
+fs.writeFileSync(path.join(SITE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...urls].sort().map(u => `  <url><loc>${u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+fs.writeFileSync(path.join(SITE, "robots.txt"), `User-agent: *
+Allow: /
+
+Sitemap: ${BASE_URL}sitemap.xml
+`);
 
 console.log("built", QUESTIONS.length, "explain pages + index, about, privacy, contact");
