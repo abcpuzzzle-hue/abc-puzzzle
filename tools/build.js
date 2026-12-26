@@ -4,11 +4,14 @@ const fs = require("fs");
 const path = require("path");
 const SITE = path.resolve(process.argv[2] || ".");
 const { cellSVG } = require(path.join(SITE, "assets/figures.js"));
-const { QUESTIONS } = require(path.join(SITE, "assets/questions.js"));
+const { QUESTIONS, PLAN } = require(path.join(SITE, "assets/questions.js"));
 
-const UPDATED = "2026年12月20日";
+const TOTAL = QUESTIONS.length;                        // 用意している問題の数
+const PER_TEST = PLAN.reduce((s, p) => s + p.n, 0);   // 1回のテストで出す数
+const UPDATED = "2026年12月26日";             // 「このサイトについて」の更新日
+const PRIVACY_UPDATED = "2026年12月20日";     // プライバシーポリシーの更新日
 const BASE_URL = "https://pazuuru.com/";      // 正規のURL（canonical・サイトマップ・SNS共有で使う）
-const LASTMOD = "2026-12-24";                 // サイトマップの更新日。中身を変えたら直す
+const LASTMOD = "2026-12-26";                 // サイトマップの更新日。中身を変えたら直す
 const CHANNEL_URL = "https://www.youtube.com/channel/UCmPdvICq0o0ZVACZN2dMMuw";
 // お問い合わせの受付先（Google Apps Script のウェブアプリURL）。デプロイ後に設定する
 const CONTACT_ENDPOINT = process.env.CONTACT_ENDPOINT || "https://script.google.com/macros/s/AKfycbyyA7d-EizCZMMQkrENGQzlTIXwjzehSe92wBCyK0YKQQCFPZ56sF0N2pvKbCJcXYsX/exec";
@@ -131,12 +134,12 @@ QUESTIONS.forEach((q, i) => {
     </div>
   </details>
   <div class="pager">${prev}${next}</div>
-  <div class="cta"><p>この問題は「IQパズルテスト（全20問・制限時間20分）」の第${no}問です。</p><a class="btn" href="../">テストに挑戦する</a></div>
+  <div class="cta"><p>「IQパズルテスト」では、この問題を含む全${TOTAL}問から毎回${PER_TEST}問を出題します（制限時間20分・無料）。</p><a class="btn" href="../">テストに挑戦する</a></div>
 </article>`;
   write(`explain/q${pad(no)}.html`, page({
     depth: 1, active: "explain/",
     title: `Q${no} ${q.title}（${q.cat}）の解説`,
-    description: `IQパズルテスト第${no}問「${q.title}」の問題と解説。${q.cat}の問題を解くための考え方のコツも紹介します。`,
+    description: `IQパズルテストの問題Q${no}「${q.title}」の問題と解説。${q.cat}の問題を解くための考え方のコツも紹介します。`,
     body
   }));
 });
@@ -149,10 +152,10 @@ const catText = {
 };
 write("explain/index.html", page({
   depth: 1, active: "explain/",
-  title: "問題の解説（全20問）",
-  description: "IQパズルテスト全20問（数列・図形・論理）の問題と解説の一覧。問題ごとに、答えと考え方のコツを紹介しています。",
-  body: `<h1>問題の解説（全20問）</h1>
-<p class="lead">IQパズルテストの全20問について、答えと考え方のコツをまとめました。テストを受ける前に見ると答えが分かってしまうので、まだの方は先に<a href="../">テストに挑戦</a>してみてください。</p>
+  title: `問題の解説（全${TOTAL}問）`,
+  description: `IQパズルテスト全${TOTAL}問（数列・図形・論理）の問題と解説の一覧。問題ごとに、答えと考え方のコツを紹介しています。`,
+  body: `<h1>問題の解説（全${TOTAL}問）</h1>
+<p class="lead">IQパズルテストの全${TOTAL}問について、答えと考え方のコツをまとめました。テストを受ける前に見ると答えが分かってしまうので、まだの方は先に<a href="../">テストに挑戦</a>してみてください。</p>
 ${cats.map(c => `<section class="catsec">
   <h2>${c}の問題</h2>
   <p>${catText[c]}</p>
@@ -179,13 +182,13 @@ write("about/index.html", page({
 <p>YouTubeチャンネル「ぱずーる」では、アルゴリズムやIQテストに出るパズルを短い動画で紹介しています。このサイトは、動画で興味を持った方が実際に問題を解いてみられる場所として作りました。</p>
 
 <h2>問題について</h2>
-<p>問題はすべて当サイトのオリジナルです。IQテストでよく使われる3つの分野から出題しています。</p>
+<p>問題はすべて当サイトのオリジナルです。IQテストでよく使われる3つの分野で全${TOTAL}問を用意し、テストのたびに${PER_TEST}問を選んで出題しています。</p>
 <ul>
   <li><b>数列</b>：並んだ数の規則を見つける問題（${N("数列")}問）</li>
   <li><b>図形</b>：3×3に並んだ図形の規則を見つける問題（${N("図形")}問）</li>
   <li><b>論理</b>：文章の条件から結論を導く問題（${N("論理")}問）</li>
 </ul>
-<p>後半ほど難しい問題を置いています。すべての問題の答えと考え方は<a href="../explain/">問題の解説</a>で読めます。</p>
+<p>分野と難易度の内訳は毎回同じで、後半ほど難しい問題を置いています。すべての問題の答えと考え方は<a href="../explain/">問題の解説</a>で読めます。</p>
 
 <h2>スコアの出し方</h2>
 <p>問題ごとに難易度に応じた配点（1〜3点）があり、獲得した点数の割合から、100を中心とする70〜145の範囲のスコアに換算しています。正答数が同じでも、難しい問題に正解したほうがスコアは高くなります。</p>
@@ -242,7 +245,7 @@ write("privacy/index.html", page({
 
 <h2>8. このポリシーの変更</h2>
 <p>このポリシーは、必要に応じて変更することがあります。変更後の内容は、このページに掲載した時点から効力を持ちます。</p>
-<p class="updated">制定・最終更新：${UPDATED}</p>
+<p class="updated">制定・最終更新：${PRIVACY_UPDATED}</p>
 </article>`
 }));
 

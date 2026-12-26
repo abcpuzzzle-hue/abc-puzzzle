@@ -11,7 +11,8 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8765), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = "http://127.0.0.1:8765/"
 
-pages = ["", "explain/", "about/", "privacy/", "contact/"] + [f"explain/q{n:02d}.html" for n in range(1, 21)]
+TOTAL = len([f for f in os.listdir(os.path.join(SITE, "explain")) if f.startswith("q")])
+pages = ["", "explain/", "about/", "privacy/", "contact/"] + [f"explain/q{n:02d}.html" for n in range(1, TOTAL + 1)]
 hosts, errors, broken = set(), [], []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
@@ -38,9 +39,6 @@ with sync_playwright() as p:
         if u in ("", "explain/", "about/", "privacy/", "contact/", "explain/q02.html", "explain/q16.html"):
             name = (u.strip("/").replace("/", "_").replace(".html", "") or "top")
             pg.screenshot(path=f"{OUT}/{name}.png", full_page=True)
-    # 問い合わせ：ボタンで表示される
-    pg.goto(BASE + "contact/"); pg.click("#show-mail")
-    mail = pg.inner_text("#mail")
     # テスト本体：通しで解いてイベントを確認
     pg.goto(BASE)
     pg.click("#start")
@@ -62,7 +60,6 @@ from collections import Counter
 print("broken:", broken or "none")
 print("errors:", errors or "none")
 print("external hosts requested:", sorted(h for h in hosts if h != "127.0.0.1"))
-print("mail shown:", mail)
 print("result:", iq, rank, "|", sub)
 print("events:", dict(Counter(events)))
 print("complete:", json.dumps(complete, ensure_ascii=False))

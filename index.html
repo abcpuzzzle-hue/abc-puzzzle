@@ -116,17 +116,71 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .modal .btn{padding:11px 24px;font-size:15px}
 
   /* result */
-  .score-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:36px 24px;text-align:center;position:relative;overflow:hidden}
-  .score-card::before{content:"";position:absolute;inset:-40% -20% auto;height:260px;background:radial-gradient(closest-side,rgba(63,220,184,.18),transparent);pointer-events:none}
-  .score-card small{color:var(--muted);font-size:13px;letter-spacing:.1em}
-  .iq{font-size:clamp(64px,16vw,96px);font-weight:700;color:var(--accent);line-height:1.1;margin:6px 0}
-  .rank{font-weight:700;font-size:18px}
-  .sub{color:var(--muted);font-size:14px;margin-top:6px}
-  .bars{margin-top:26px;display:grid;gap:12px}
-  .bar{display:grid;grid-template-columns:56px 1fr 52px;align-items:center;gap:12px;font-size:14px}
-  .bar .track{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
-  .bar .track i{display:block;height:100%;background:var(--accent);border-radius:8px;transition:width .8s ease}
-  .bar .n{text-align:right;color:var(--muted)}
+  .score-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px 24px 26px;text-align:center;position:relative;overflow:hidden}
+  .score-card::before{content:"";position:absolute;inset:-10% -10% auto;height:380px;background:radial-gradient(closest-side,rgba(63,220,184,.2),transparent);pointer-events:none}
+  .score-card>*{position:relative}
+  .score-card>small{color:var(--muted);font-size:13px;letter-spacing:.1em}
+  .gauge{position:relative;max-width:400px;margin:10px auto 0}
+  .gauge svg{display:block;width:100%;overflow:visible}
+  .gauge .rail{fill:none;stroke:var(--line);stroke-width:14}
+  .gauge .fill{fill:none;stroke:var(--accent);stroke-width:14;filter:drop-shadow(0 0 9px rgba(63,220,184,.55))}
+  .gauge .tick{stroke:#465066;stroke-width:1.5}
+  .gauge .tick.on{stroke:var(--accent)}
+  .gauge text{fill:var(--muted);font-size:12px;text-anchor:middle;dominant-baseline:middle}
+  .gauge .tip{fill:#fff;stroke:var(--panel);stroke-width:3}
+  .gauge .read{position:absolute;left:0;right:0;bottom:4%}
+  .iq{font-size:clamp(54px,18vw,104px);font-weight:700;color:var(--text);line-height:1;letter-spacing:-.04em}
+  .rank{display:inline-block;margin-top:10px;font-weight:700;font-size:16px;color:var(--accent);background:var(--accent-dim);border-radius:999px;padding:3px 18px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+  .stats div+div{border-left:1px solid var(--line)}
+  .stats b{display:block;font-size:clamp(20px,5.6vw,28px);line-height:1.3;white-space:nowrap}
+  .stats b i{font-style:normal;font-size:.55em;font-weight:500;color:var(--muted);margin:0 2px}
+  .stats span{color:var(--muted);font-size:12px}
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .chart{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .chart:not(.wide){display:flex;flex-direction:column}
+  .chart.wide{grid-column:1/-1}
+  .chart h3{font-size:15px}
+  .chart .find{color:var(--muted);font-size:13px;margin-top:2px}
+  .radar{display:block;width:100%;max-width:300px;margin:12px auto 0;overflow:visible}
+  .radar .web{fill:none;stroke:var(--line)}
+  .radar .area{fill:rgba(63,220,184,.26);stroke:var(--accent);stroke-width:2;stroke-linejoin:round;transform-origin:0 0}
+  .radar .pt{fill:var(--accent);stroke:var(--panel);stroke-width:2}
+  .radar text{fill:var(--text);font-size:13px;font-weight:700;text-anchor:middle}
+  .radar text tspan+tspan{fill:var(--muted);font-weight:500;font-size:12px}
+  .levels{flex:1;display:grid;gap:18px;margin-top:22px;align-content:space-evenly}
+  .lv{font-size:14px}
+  .lv p{display:flex;justify-content:space-between;margin-bottom:6px}
+  .lv p span:last-child{color:var(--muted)}
+  .cells{display:flex;gap:3px}
+  .cells i{flex:1;height:18px;border-radius:3px;background:var(--line)}
+  .cells i.on{background:var(--accent)}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:12px;color:var(--muted)}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--accent)}
+  .legend .ng::before{background:var(--ng)}
+  .legend .no::before{background:none;border:1.5px solid var(--muted)}
+  .times{display:flex;align-items:flex-end;gap:2px;height:150px;margin-top:26px;border-bottom:1px solid var(--line)}
+  .times button{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;border-radius:4px 4px 0 0}
+  .times button:hover,.times button:focus-visible,.times button.cur{background:rgba(232,237,243,.08);outline:none}
+  .times i{display:block;width:72%;max-width:22px;min-height:3px;border-radius:4px 4px 0 0;background:var(--accent)}
+  .times .ng i{background:var(--ng);position:relative}
+  .times .ng i::after{content:"×";position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-style:normal;font-size:12px;line-height:1.1;color:var(--ng)}
+  .times .no i{background:none;border:1.5px solid var(--muted);border-bottom:none}
+  .axis{display:flex;gap:2px;margin-top:5px;font-size:11px;color:var(--muted)}
+  .axis span{flex:1;min-width:0;display:flex;justify-content:center;white-space:nowrap}
+  .pick{min-height:24px;margin-top:10px;font-size:13px;color:#c7cfdb}
+  .pick button{color:var(--accent);text-decoration:underline;margin-left:10px;padding:4px 0}
+  .anim .gauge .fill{animation:sweep 1.2s cubic-bezier(.2,.7,.2,1) both}
+  .anim .gauge .tip{animation:pop .3s 1.1s both}
+  .anim .radar .area{animation:grow .8s .25s cubic-bezier(.2,.8,.2,1) both}
+  .anim .radar .pt{animation:pop .3s .9s both}
+  .anim .cells i.on{animation:pop .3s calc(.3s + var(--k)*50ms) both}
+  .anim .times i{transform-origin:bottom;animation:rise .5s calc(.3s + var(--k)*25ms) cubic-bezier(.2,.8,.2,1) both}
+  @keyframes sweep{from{stroke-dashoffset:var(--len)}}
+  @keyframes grow{from{transform:scale(0)}}
+  @keyframes rise{from{transform:scaleY(0)}}
+  @keyframes pop{from{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.anim *{animation:none!important}}
   .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
   .actions .btn{padding:12px 26px;font-size:15px}
   h3.sec{font-size:17px;margin:44px 0 14px}
@@ -158,6 +212,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .options{grid-template-columns:1fr}
     .options.fig{grid-template-columns:repeat(3,1fr)}
     .prompt{font-size:16px}
+    .score-card{padding:24px 14px 20px}
+    .charts{grid-template-columns:1fr}
+    .chart{padding:18px 16px}
   }
 </style>
 </head>
@@ -199,7 +256,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <rect x="53" y="86" width="14" height="14" rx="3" fill="#3fdcb8"/>
         </svg>
         <h1>あなたの<span>思考力</span>を、<br>20問で測る。</h1>
-        <p class="lead">数列・図形・論理から出題するIQパズルテスト</p>
+        <p class="lead">数列・図形・論理の60問から、毎回20問を出題</p>
         <ul class="badges"><li>完全無料</li><li>登録なし</li></ul>
         <button class="btn start-main" id="start">テストをはじめる</button>
       </div>
@@ -212,6 +269,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2>受け方</h2>
         <ul>
           <li>各問題の選択肢から、正しいと思うものを1つ選んでください。</li>
+          <li>60問の中から、毎回20問を選んで出題します。もう一度挑戦すると、別の問題が出ます。</li>
           <li>問題は後半ほど難しくなり、難しい問題ほど配点が高くなります。</li>
           <li>前の問題に戻って答えを変えることもできます。</li>
           <li>時間切れになると、その時点の回答で採点されます。</li>
@@ -238,10 +296,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="screen" id="s-result">
       <div class="score-card">
         <small>あなたのスコア（目安）</small>
-        <div class="iq mono" id="iq">100</div>
-        <div class="rank" id="rank"></div>
-        <div class="sub" id="sub"></div>
-        <div class="bars" id="bars"></div>
+        <div class="gauge">
+          <svg id="gauge" viewBox="0 0 400 232" aria-hidden="true"></svg>
+          <div class="read"><div class="iq mono" id="iq">100</div><div class="rank" id="rank"></div></div>
+        </div>
+        <div class="stats" id="sub"></div>
+      </div>
+      <div class="charts">
+        <div class="chart">
+          <h3>分野ごとの正答率</h3><p class="find" id="cat-find"></p>
+          <svg class="radar" id="radar" role="img"></svg>
+        </div>
+        <div class="chart">
+          <h3>難しさごとの正解数</h3><p class="find">マス1つが1問です</p>
+          <div class="levels" id="levels"></div>
+        </div>
+        <div class="chart wide">
+          <h3>1問ごとにかけた時間</h3><p class="find" id="time-find"></p>
+          <div class="legend"><span>正解</span><span class="ng">不正解</span><span class="no">未回答</span></div>
+          <div class="times" id="times"></div>
+          <div class="axis mono" id="axis"></div>
+          <p class="pick" id="pick" aria-live="polite"></p>
+        </div>
       </div>
       <div class="actions">
         <button class="btn" id="share">X でシェア</button>
@@ -274,10 +350,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="assets/figures.js"></script>
 <script src="assets/questions.js"></script>
 <script>
-const TOTAL_W = QUESTIONS.reduce((s,q)=>s+q.w, 0);
 const LIMIT = 20 * 60;
 
 /* ========== 状態 ========== */
+let quiz = [];            // 今回出題している問題（QUESTIONS から選んだもの）
+const seen = new Set();   // このページを開いてから出した問題番号
 let order = [], answers = [], cur = 0, remain = LIMIT, tick = null;
 const $ = id => document.getElementById(id);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
@@ -287,6 +364,7 @@ const KEYS = "ABCDEF";
 window.dataLayer = window.dataLayer || [];
 const track = (event, params = {}) => { try { window.dataLayer.push({ event, ...params }); } catch (e) {} };
 let attempt = 0, inProgress = false, shownAt = [], firstAnswered = [];
+let spent = [], viewing = null, viewFrom = 0;  // 1問ごとの表示時間（結果のグラフ用。どこにも送らない）
 
 function show(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
@@ -295,13 +373,15 @@ function show(id) {
 }
 
 function start() {
-  order = QUESTIONS.map(q => shuffle(q.options.map((_, i) => i)));
-  answers = QUESTIONS.map(() => null);
+  quiz = pickQuestions(seen);
+  order = quiz.map(q => shuffle(q.options.map((_, i) => i)));
+  answers = quiz.map(() => null);
   cur = 0; remain = LIMIT;
   clearInterval(tick);
   tick = setInterval(() => { remain--; drawTimer(); if (remain <= 0) finish(); }, 1000);
   attempt++; inProgress = true;
-  shownAt = QUESTIONS.map(() => null); firstAnswered = QUESTIONS.map(() => false);
+  shownAt = quiz.map(() => null); firstAnswered = quiz.map(() => false);
+  spent = quiz.map(() => 0); viewing = null;
   track("iq_test_start", { attempt });
   drawTimer(); show("s-quiz"); render();
 }
@@ -319,13 +399,21 @@ function questionHTML(q) {
   return `<p class="prompt">${q.prompt}</p>`;
 }
 
+// 表示中の問題が変わるたびに、直前の問題の表示時間を足す
+function lap(next) {
+  const now = Date.now();
+  if (viewing !== null) spent[viewing] += (now - viewFrom) / 1000;
+  viewing = next; viewFrom = now;
+}
+
 function render() {
-  const q = QUESTIONS[cur];
+  const q = quiz[cur];
+  if (viewing !== cur) lap(cur);
   if (shownAt[cur] == null) shownAt[cur] = Date.now();
   $("qcat").textContent = q.cat;
   $("qno").textContent = `Q${cur+1}`;
-  $("counter").textContent = `${cur+1} / ${QUESTIONS.length}`;
-  $("bar").style.width = `${(answers.filter(a => a !== null).length / QUESTIONS.length) * 100}%`;
+  $("counter").textContent = `${cur+1} / ${quiz.length}`;
+  $("bar").style.width = `${(answers.filter(a => a !== null).length / quiz.length) * 100}%`;
   $("qbody").innerHTML = questionHTML(q);
   const opts = $("opts");
   opts.className = "options" + (q.matrix ? " fig" : "");
@@ -339,8 +427,8 @@ function render() {
     render();
   });
   $("prev").disabled = cur === 0;
-  $("next").textContent = cur === QUESTIONS.length - 1 ? "採点する" : "次へ →";
-  $("dots").innerHTML = QUESTIONS.map((_, i) =>
+  $("next").textContent = cur === quiz.length - 1 ? "採点する" : "次へ →";
+  $("dots").innerHTML = quiz.map((_, i) =>
     `<button class="mono${answers[i] !== null ? " done" : ""}${i === cur ? " cur" : ""}" data-i="${i}">${i+1}</button>`).join("");
   $("dots").querySelectorAll("button").forEach(b => b.onclick = () => { cur = +b.dataset.i; render(); });
 }
@@ -349,8 +437,8 @@ function trackAnswer(i) {
   if (firstAnswered[i]) return;
   firstAnswered[i] = true;
   track("iq_answer", {
-    question_no: i + 1,
-    question_category: QUESTIONS[i].cat,
+    question_no: quiz[i].no,   // 何番目に出たかではなく、問題そのものの番号
+    question_category: quiz[i].cat,
     is_correct: answers[i] === 0 ? "yes" : "no",
     answer_time_sec: shownAt[i] ? Math.round((Date.now() - shownAt[i]) / 1000) : null
   });
@@ -371,14 +459,111 @@ function band(iq) {
   return "これから伸びる";
 }
 
+/* ========== 結果のグラフ ==========
+   items（出題した問題の配列）だけから描く。問題数や分野が変わってもそのまま動く。
+   見せるのは本人の結果だけ。他の受験者との比較や順位に見える表現は入れない。 */
+const SCORE_MIN = 70, SCORE_MAX = 145;
+const mmss = t => { t = Math.round(t); return t < 60 ? `${t}秒` : `${Math.floor(t/60)}分${t%60 ? `${t%60}秒` : ""}`; };
+const tally = (items, key) => {
+  const m = new Map();
+  items.forEach(q => { const k = key(q), g = m.get(k) || { k, ok: 0, n: 0 }; g.n++; if (q.state === "ok") g.ok++; m.set(k, g); });
+  return [...m.values()];
+};
+
+function drawResult({ iq, label, used, items }) {
+  const correct = items.filter(q => q.state === "ok").length;
+  const moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // スコアの目盛り
+  const R = 160, at = (v, r) => { const a = Math.PI * (1 - (v - SCORE_MIN) / (SCORE_MAX - SCORE_MIN)); return [200 + r * Math.cos(a), 205 - r * Math.sin(a)].map(n => n.toFixed(1)); };
+  const arc = (a, b) => `M${at(a, R)} A${R} ${R} 0 0 1 ${at(b, R)}`;
+  const len = (Math.PI * R * (iq - SCORE_MIN) / (SCORE_MAX - SCORE_MIN)).toFixed(1);
+  let g = `<path class="rail" d="${arc(SCORE_MIN, SCORE_MAX)}"/>`;
+  if (iq > SCORE_MIN) g += `<path class="fill" d="${arc(SCORE_MIN, iq)}" style="stroke-dasharray:${len};--len:${len}"/>`;
+  for (let v = SCORE_MIN; v <= SCORE_MAX; v += 5) {
+    const [x1, y1] = at(v, R - 13), [x2, y2] = at(v, R - 19);
+    g += `<line class="tick${v <= iq ? " on" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  }
+  [70, 85, 100, 115, 130, 145].forEach(v => { const [x, y] = at(v, R + 23); g += `<text class="mono" x="${x}" y="${y}">${v}</text>`; });
+  const [tx, ty] = at(iq, R);
+  $("gauge").innerHTML = g + `<circle class="tip" cx="${tx}" cy="${ty}" r="9"/>`;
+  $("rank").textContent = label;
+  $("iq").setAttribute("aria-label", iq);
+  $("iq").textContent = iq;
+  if (moving) {
+    const t0 = performance.now();
+    const step = t => {
+      const p = Math.min(1, Math.max(0, (t - t0) / 1200));
+      $("iq").textContent = Math.round(SCORE_MIN + (iq - SCORE_MIN) * (1 - (1 - p) ** 3));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const unit = (n, u) => `${n}<i>${u}</i>`;
+  $("sub").innerHTML = [
+    [unit(correct, `/ ${items.length}`), "正解"],
+    [`${Math.floor(used/60) ? unit(Math.floor(used/60), "分") : ""}${unit(used%60, "秒")}`, "かかった時間"],
+    [unit(Math.round(used / items.length), "秒"), "1問あたり"]
+  ].map(([v, t]) => `<div><b class="mono">${v}</b><span>${t}</span></div>`).join("");
+
+  // 分野ごとの正答率
+  const cats = tally(items, q => q.cat), rate = c => c.ok / c.n;
+  const best = Math.max(...cats.map(rate)), top = cats.filter(c => rate(c) === best);
+  $("cat-find").textContent = best === 0 ? "下の解説で考え方を確認できます" : top.length === cats.length ? "どの分野も同じ正答率でした" : `いちばん高かったのは${top.map(c => c.k).join("と")}`;
+  const pos = (i, r) => { const a = -Math.PI / 2 + 2 * Math.PI * i / cats.length; return [r * Math.cos(a), r * Math.sin(a)]; };
+  const poly = f => cats.map((c, i) => pos(i, f(c)).map(n => n.toFixed(1))).join(" ");
+  const RR = 88;
+  // 0% でも形がつぶれないよう、中心を少し空けて 0% の位置とする
+  const dist = c => 10 + (RR - 10) * rate(c);
+  const ys = cats.map((_, i) => pos(i, RR)[1]), bottom = Math.max(...ys) + 46;
+  $("radar").setAttribute("viewBox", `-140 ${-RR - 42} 280 ${bottom + RR + 42}`);
+  $("radar").setAttribute("aria-label", cats.map(c => `${c.k} ${c.n}問中${c.ok}問正解`).join("、"));
+  $("radar").innerHTML = [0, .25, .5, .75, 1].map(k => `<polygon class="web" points="${poly(() => 10 + (RR - 10) * k)}"/>`).join("")
+    + cats.map((_, i) => `<line class="web" x1="0" y1="0" x2="${pos(i, RR)[0]}" y2="${pos(i, RR)[1]}"/>`).join("")
+    + `<polygon class="area" points="${poly(dist)}"/>`
+    + cats.map((c, i) => { const [x, y] = pos(i, dist(c)); return `<circle class="pt" cx="${x}" cy="${y}" r="5"/>`; }).join("")
+    + cats.map((c, i) => {
+        const [x, y] = pos(i, RR), ly = y < -1 ? y - 26 : y + 22;
+        return `<text x="${x}" y="${ly}"><tspan x="${x}">${c.k}</tspan><tspan x="${x}" dy="16">${c.ok}/${c.n}問 ${Math.round(rate(c) * 100)}%</tspan></text>`;
+      }).join("");
+
+  // 難しさごとの正解数（配点の低い順に3段階へまとめる）
+  const ws = [...new Set(items.map(q => q.w))].sort((a, b) => a - b);
+  const names = ws.length < 2 ? ["全問"] : ws.length === 2 ? ["やさしい", "難しい"] : ["やさしい", "ふつう", "難しい"];
+  const level = w => Math.floor(ws.indexOf(w) * names.length / ws.length);
+  $("levels").innerHTML = tally(items, q => level(q.w)).sort((a, b) => a.k - b.k).map(l =>
+    `<div class="lv"><p><span>${names[l.k]}</span><span class="mono">${l.ok}/${l.n}</span></p><div class="cells">${
+      Array.from({ length: l.n }, (_, i) => `<i class="${i < l.ok ? "on" : ""}" style="--k:${i}"></i>`).join("")}</div></div>`).join("");
+
+  // 1問ごとにかけた時間
+  const max = Math.max(1, ...items.map(q => q.sec)), slow = items.find(q => q.sec === max);
+  $("time-find").textContent = slow ? `いちばん長く考えたのはQ${slow.no}（${mmss(slow.sec)}）` : "";
+  const word = { ok: "正解", ng: "不正解", no: "未回答" };
+  $("times").innerHTML = items.map((q, i) =>
+    `<button type="button" class="${q.state}" data-i="${i}" aria-label="Q${q.no} ${q.cat} ${mmss(q.sec)} ${word[q.state]}"><i style="height:${(q.sec / max * 100).toFixed(1)}%;--k:${i}"></i></button>`).join("");
+  $("axis").innerHTML = items.map((q, i) => `<span>${i === 0 || q.no % 5 === 0 ? q.no : ""}</span>`).join("");
+  $("pick").textContent = "棒を選ぶと、その問題の内容が出ます";
+  const pick = i => {
+    const q = items[i];
+    $("times").querySelectorAll("button").forEach((b, k) => b.classList.toggle("cur", k === i));
+    $("pick").innerHTML = `Q${q.no}　${q.cat}　${mmss(q.sec)}　${word[q.state]}<button type="button">解説を見る</button>`;
+    $("pick").querySelector("button").onclick = () => { const d = $(`rv${q.no}`); d.open = true; d.scrollIntoView({ behavior: moving ? "smooth" : "auto", block: "center" }); };
+  };
+  $("times").querySelectorAll("button").forEach((b, i) => { b.onclick = b.onfocus = b.onmouseenter = () => pick(i); });
+
+  // もう一度挑戦したときも動きを最初から再生する
+  const box = $("s-result"); box.classList.remove("anim"); void box.offsetWidth; box.classList.add("anim");
+}
+
 function finish() {
   clearInterval(tick); $("modal").classList.remove("on");
-  let pts = 0, correct = 0; const cats = {};
-  QUESTIONS.forEach((q, i) => {
+  const TOTAL_W = quiz.reduce((s, q) => s + q.w, 0);
+  lap(null);
+  let pts = 0, correct = 0;
+  quiz.forEach((q, i) => {
     const ok = answers[i] === 0;
-    cats[q.cat] = cats[q.cat] || { ok: 0, n: 0 };
-    cats[q.cat].n++;
-    if (ok) { pts += q.w; correct++; cats[q.cat].ok++; }
+    if (ok) { pts += q.w; correct++; }
   });
   const ratio = pts / TOTAL_W;
   const iq = Math.round(Math.min(145, Math.max(70, 100 + 75 * (ratio - 0.5))));
@@ -393,20 +578,18 @@ function finish() {
     finish_reason: remain <= 0 ? "timeout" : "submit",
     attempt
   });
-  $("iq").textContent = iq;
-  $("rank").textContent = label;
-  $("sub").textContent = `正解 ${correct} / ${QUESTIONS.length} 問 ・ 所要 ${Math.floor(used/60)}分${used%60}秒`;
-  $("bars").innerHTML = ["数列","図形","論理"].map(c =>
-    `<div class="bar"><span>${c}</span><span class="track"><i style="width:0" data-w="${cats[c].ok / cats[c].n * 100}"></i></span><span class="n mono">${cats[c].ok}/${cats[c].n}</span></div>`).join("");
-  $("review").innerHTML = QUESTIONS.map((q, i) => {
+  drawResult({ iq, label, used, items: quiz.map((q, i) => ({
+    no: i + 1, cat: q.cat, w: q.w, sec: spent[i],
+    state: answers[i] === null ? "no" : answers[i] === 0 ? "ok" : "ng"
+  })) });
+  $("review").innerHTML = quiz.map((q, i) => {
     const ok = answers[i] === 0, mine = answers[i];
     const fmt = o => q.matrix ? cellSVG(o) : `<b>${o}</b>`;
     const title = q.series ? q.series : q.matrix ? "図形の規則" : q.prompt.split("\n")[0];
-    return `<details class="rv"><summary><span class="mark ${ok ? "ok" : "ng"}">${ok ? "○" : "×"}</span><span class="mono" style="color:var(--muted)">Q${i+1}</span><span class="t">${q.cat}｜${title}</span></summary>
-      <div class="body"><div class="ans"><span>正解 ${fmt(q.options[0])}</span><span>あなた ${mine === null ? "<b>未回答</b>" : fmt(q.options[mine])}</span></div>${q.explain}</div></details>`;
+    return `<details class="rv" id="rv${i+1}"><summary><span class="mark ${ok ? "ok" : "ng"}">${ok ? "○" : "×"}</span><span class="mono" style="color:var(--muted)">Q${i+1}</span><span class="t">${q.cat}｜${title}</span></summary>
+      <div class="body"><div class="ans"><span>正解 ${fmt(q.options[0])}</span><span>あなた ${mine === null ? "<b>未回答</b>" : fmt(q.options[mine])}</span></div>${q.explain}<p style="margin-top:8px"><a href="explain/q${String(q.no).padStart(2, "0")}.html" target="_blank" rel="noopener" style="color:var(--muted)">考え方のコツを見る（問題番号 Q${q.no}）</a></p></div></details>`;
   }).join("");
   show("s-result");
-  requestAnimationFrame(() => setTimeout(() => document.querySelectorAll(".track i").forEach(el => el.style.width = el.dataset.w + "%"), 60));
   $("share").onclick = () => {
     track("iq_share", { share_platform: "x", estimated_score: iq });
     const text = `IQパズルテストのスコア（目安）は ${iq}（${label}）でした。数列・図形・論理の20問に挑戦！`;
@@ -418,7 +601,7 @@ $("start").onclick = start;
 $("start2").onclick = start;
 $("retry").onclick = start;
 $("prev").onclick = () => { if (cur > 0) { cur--; render(); } };
-$("next").onclick = () => { if (cur < QUESTIONS.length - 1) { cur++; render(); } else askFinish(); };
+$("next").onclick = () => { if (cur < quiz.length - 1) { cur++; render(); } else askFinish(); };
 $("m-cancel").onclick = () => $("modal").classList.remove("on");
 $("m-ok").onclick = finish;
 document.addEventListener("keydown", e => {

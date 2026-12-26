@@ -37,6 +37,14 @@
       d.lines.forEach(k => { const [a,b,c,e] = SEG[k]; g += `<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" stroke="${C}" stroke-width="6" stroke-linecap="round"/>`; });
     } else if (d.dots) {
       DOT_POS[d.dots].forEach(([x,y]) => g += `<circle cx="${x}" cy="${y}" r="8" fill="${C}"/>`);
+    } else if (d.nest) {            // 図形の中に図形 [外側, 内側]
+      const [o, i] = d.nest;
+      g += shape(o, 50, 50, 68) + shape(i, 50, o === "triangle" ? 62 : i === "triangle" ? 48 : 50, 22, d.fill);
+    } else if (d.cells) {           // 3×3の小さなマス。cells＝濃い / light＝薄い
+      for (let k = 0; k < 9; k++) {
+        const f = d.cells.includes(k) ? C : (d.light || []).includes(k) ? FILL.light : "none";
+        g += `<rect x="${17 + 23 * (k % 3)}" y="${17 + 23 * Math.floor(k / 3)}" width="20" height="20" rx="3" fill="${f}" stroke="${f === "none" ? "#3a4456" : C}" stroke-width="2"/>`;
+      }
     } else {
       const n = d.n || 1, size = n === 1 ? 46 : n === 4 ? 26 : 22;
       SHAPE_POS[n].forEach(([x,y]) => g += shape(d.shape, x, y, size, d.fill, d.rot));
