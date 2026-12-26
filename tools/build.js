@@ -307,6 +307,13 @@ write("contact/index.html", page({
 </script>`
 }));
 
+/* ---------- index.html が読むスクリプトの版 ----------
+   中身が変わるとURLも変わるようにし、前回の訪問で残った古いファイルが新しい index.html と混ざるのを防ぐ。
+   assets/ の .js を変えたら、公開前に必ずこのファイルを実行する */
+const indexFile = path.join(SITE, "index.html");
+fs.writeFileSync(indexFile, fs.readFileSync(indexFile, "utf8").replace(/(<script src="(assets\/[\w-]+\.js))(?:\?v=\w+)?"/g, (_, tag, file) =>
+  `${tag}?v=${require("crypto").createHash("sha256").update(fs.readFileSync(path.join(SITE, file))).digest("hex").slice(0, 10)}"`));
+
 /* ---------- サイトマップと robots.txt ---------- */
 fs.writeFileSync(path.join(SITE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
